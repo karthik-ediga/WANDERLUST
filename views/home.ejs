@@ -1,43 +1,52 @@
-<%layout("layouts/boilerplate")%>
+<% layout("layouts/boilerplate") %>
 
-<style>
-.home-page{
- text-align:center;
- margin-top:6rem;
- color: #ffffff; 
- text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5); 
-}
-body{
-  background-image: url("https://images.unsplash.com/photo-1548783102-00a8fdfc34a1?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D");
-  background-size: cover;
-  background-position: center;
-  color:white;
-}
-.navbar{
-  background-color:transparent;
-  padding: 0.3rem;
-}
+<section class="wl-hero">
+  <div class="wl-container">
+    <div class="wl-hero-content">
+      <div class="wl-hero-eyebrow">
+        <i class="fa-solid fa-compass" style="color:#ff385c;"></i>
+        <span>Curated stays across iconic destinations</span>
+      </div>
+      <h1 class="wl-hero-title">Find your next unforgettable stay</h1>
+      <p class="wl-hero-subtitle">
+        Discover handcrafted cabins, beachfront villas, historic castles, and cozy rooms hosted by locals around the world.
+      </p>
 
-.nav-link{
-  color:white !important;
-}
-.f-info{
-  background-color:transparent;
-}
-.f-info-links a,.f-info-socials,.f-info-brand{
-  color:#dcdcdc !important;
-  opacity: 0.8;
-}
-.f-info-socials i:hover{
-  color:white;
-}
-</style>
+      <form class="wl-hero-search" role="search" method="get" action="/search">
+        <input
+          type="search"
+          name="dest"
+          placeholder="Where are you going?"
+          aria-label="Search destinations"
+        >
+        <button type="submit">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <span>Search</span>
+        </button>
+      </form>
 
-  <div class="home-page">    
-    <h1 style="color:white"><i class=" text-danger fa-solid fa-map-location-dot"></i> Welcome to Wanderlust</h1>
-    <p style="color:white"><i class=" text-danger fa-solid fa-globe"></i> Explore amazing places to stay!</p>
+      <div class="wl-hero-ctas">
+        <a href="/listings" class="btn-wl-primary">
+          <i class="fa-regular fa-compass"></i>
+          <span>Explore stays</span>
+        </a>
+        <a href="/listings/new" class="wl-hero-ghost-btn">
+          <i class="fa-solid fa-house-chimney"></i>
+          <span>Wanderlust your home</span>
+        </a>
+      </div>
+
+      <div class="wl-hero-pills">
+        <a href="/filter?category=Beach" class="wl-hero-pill"><i class="fa-solid fa-umbrella-beach"></i> Beach</a>
+        <a href="/filter?category=Mountains" class="wl-hero-pill"><i class="fa-solid fa-mountain-sun"></i> Mountains</a>
+        <a href="/filter?category=Amazing%20pools" class="wl-hero-pill"><i class="fa-solid fa-person-swimming"></i> Pools</a>
+        <a href="/filter?category=Iconic%20cities" class="wl-hero-pill"><i class="fa-solid fa-landmark-dome"></i> Iconic cities</a>
+        <a href="/filter?category=Castles" class="wl-hero-pill"><i class="fa-brands fa-fort-awesome"></i> Castles</a>
+      </div>
+    </div>
   </div>
+</section>
 
-  <script>
-    document.querySelector("nav").classList.remove("border-bottom");
-  </script>
+<script>
+  document.body.classList.add("wl-is-home");
+</script>

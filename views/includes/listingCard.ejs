@@ -1,0 +1,33 @@
+<a href="/listings/<%= listing._id %>" class="wl-card">
+  <div class="wl-card-media">
+    <img
+      src="<%= listing.image.url %>"
+      class="wl-card-img"
+      alt="<%= listing.title %>"
+      loading="lazy"
+    >
+    <% if (listing.category) { %>
+      <span class="wl-card-badge"><%= listing.category %></span>
+    <% } %>
+    <button
+      type="button"
+      class="wl-heart-btn"
+      data-wishlist-id="<%= listing._id %>"
+      aria-label="Save <%= listing.title %> to wishlist"
+      aria-pressed="false"
+    >
+      <i class="fa-regular fa-heart"></i>
+    </button>
+  </div>
+  <div class="wl-card-body">
+    <div class="wl-card-row">
+      <h3 class="wl-card-title"><%= listing.title %></h3>
+    </div>
+    <p class="wl-card-location"><%= listing.location %>, <%= listing.country %></p>
+    <p class="wl-card-price">
+      <strong data-base-price="<%= listing.price %>">&#8377;<%= listing.price.toLocaleString("en-IN") %></strong>
+      <span class="wl-night"> night</span>
+      <span class="wl-tax-note">(incl. 18% GST)</span>
+    </p>
+  </div>
+</a>

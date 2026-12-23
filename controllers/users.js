@@ -4,7 +4,7 @@ module.exports.renderSignupForm=(req,res)=>{
     res.render("users/signup.ejs");
 };
 
-module.exports.signup=async(req,res)=>{
+module.exports.signup=async(req,res,next)=>{
     try{
     let {username,password,email}=req.body;
     const newUser=new User({email,username});
@@ -40,6 +40,6 @@ module.exports.logout=(req,res,next)=>{
          return next(err);
      }
      req.flash("success","you are logged out!");
-     res.redirect("listings");
+     res.redirect("/listings");
     })
  };

@@ -1,0 +1,79 @@
+<% layout("layouts/boilerplate") %>
+
+<section class="wl-container wl-bookings-page">
+  <div class="wl-results-header">
+    <div>
+      <h1 class="wl-results-title">My trips</h1>
+      <p class="wl-results-sub">Your confirmed and cancelled reservations.</p>
+    </div>
+    <a href="/listings" class="btn-wl-outline">Explore stays</a>
+  </div>
+
+  <% if (bookings.length === 0) { %>
+    <div class="wl-empty-state">
+      <div class="wl-empty-icon"><i class="fa-regular fa-calendar"></i></div>
+      <h2>No trips yet</h2>
+      <p>When you reserve a stay, it will appear here.</p>
+      <a href="/listings" class="btn-wl-primary">Find a stay</a>
+    </div>
+  <% } else { %>
+    <div class="wl-bookings-list">
+      <% for (const booking of bookings) { %>
+        <article class="wl-booking-summary">
+          <% if (booking.listing) { %>
+            <a href="/listings/<%= booking.listing._id %>" class="wl-booking-summary-image">
+              <img src="<%= booking.listing.image.url %>" alt="<%= booking.listing.title %>">
+            </a>
+          <% } else { %>
+            <div class="wl-booking-summary-image wl-booking-image-placeholder">
+              <i class="fa-regular fa-image" aria-hidden="true"></i>
+            </div>
+          <% } %>
+          <div class="wl-booking-summary-content">
+            <div class="wl-booking-summary-heading">
+              <div>
+                <p class="wl-booking-status is-<%= booking.status %>"><%= booking.status %></p>
+                <h2>
+                  <% if (booking.listing) { %>
+                    <a href="/listings/<%= booking.listing._id %>"><%= booking.listing.title %></a>
+                  <% } else { %>
+                    Listing unavailable
+                  <% } %>
+                </h2>
+                <% if (booking.listing) { %>
+                  <p class="wl-booking-summary-location"><%= booking.listing.location %>, <%= booking.listing.country %></p>
+                <% } %>
+              </div>
+              <strong class="wl-booking-summary-total">&#8377;<%= booking.total.toLocaleString("en-IN") %></strong>
+            </div>
+            <dl class="wl-booking-summary-details">
+              <div>
+                <dt>Check-in</dt>
+                <dd><%= booking.checkIn.toLocaleDateString("en-IN", { timeZone: "UTC", day: "numeric", month: "short", year: "numeric" }) %></dd>
+              </div>
+              <div>
+                <dt>Check-out</dt>
+                <dd><%= booking.checkOut.toLocaleDateString("en-IN", { timeZone: "UTC", day: "numeric", month: "short", year: "numeric" }) %></dd>
+              </div>
+              <div>
+                <dt>Guests</dt>
+                <dd><%= booking.guests %></dd>
+              </div>
+              <div>
+                <dt>Length</dt>
+                <dd><%= booking.nights %> night<%= booking.nights === 1 ? "" : "s" %></dd>
+              </div>
+            </dl>
+            <p class="wl-booking-summary-note">Instantly confirmed. No payment was collected.</p>
+            <% if (booking.status === "confirmed" && booking.checkIn > new Date()) { %>
+              <form action="/bookings/<%= booking._id %>/cancel" method="post">
+                <button type="submit" class="btn-wl-danger-outline">Cancel booking</button>
+                <span class="wl-booking-cancel-note">Free cancellation before check-in.</span>
+              </form>
+            <% } %>
+          </div>
+        </article>
+      <% } %>
+    </div>
+  <% } %>
+</section>

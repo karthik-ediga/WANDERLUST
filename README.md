@@ -10,6 +10,8 @@ Wanderlust is a full-stack Airbnb-style listings web app built with **Node.js**,
 - **Category filtering** — filter listings by category (Mountains, Beach, Castles, Camping, Farms, Lake, and more)
 - **Search** — search for a listing by destination/title
 - **Reviews & ratings** — logged-in users can post a rating + comment on a listing; only the review's **author** can delete it
+- **Reservations** — logged-in guests can book available dates instantly; overlapping dates and guest-capacity limits are enforced, and guests can cancel before check-in
+- **My trips** — view reservation dates, guest count, and price breakdown; bookings are confirmed without collecting online payment
 - **Authentication** — signup, login, and logout using Passport local strategy, with session-backed auth
 - **Flash messages** — success/error feedback shown across pages
 - **Image uploads** — listing images are uploaded and stored via **Cloudinary** (using Multer)
@@ -131,6 +133,9 @@ WANDERLUST/
 | GET | `/listings/:id/edit` | Form to edit a listing *(owner only)* |
 | PUT | `/listings/:id` | Update a listing *(owner only)* |
 | DELETE | `/listings/:id` | Delete a listing *(owner only)* |
+| POST | `/listings/:id/bookings` | Reserve available dates *(login required)* |
+| GET | `/bookings` | View your reservations *(login required)* |
+| POST | `/bookings/:bookingId/cancel` | Cancel a reservation before check-in *(guest only)* |
 | POST | `/listings/:id/reviews` | Add a review *(auth required)* |
 | DELETE | `/listings/:id/reviews/:reviewId` | Delete a review *(author only)* |
 | GET | `/filter?category=` | Filter listings by category |

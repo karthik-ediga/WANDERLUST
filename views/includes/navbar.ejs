@@ -1,46 +1,63 @@
-<style>
-  .btn-sea i{
-    display:inline;
-    margin-right:0.5rem;
-  }
-  .btn-sea{
-    border-radius:20px;
-    padding:0 1rem 0 1rem;
-  }
-  .search-inp{
-    border-radius:20px;
-    padding:0.5rem 3rem 0.5rem 3rem;
-    text-align:center;
-  }
-  .navbar-brand i{
-    margin-left:1rem;
-  }
-</style>
-<nav class="navbar navbar-expand-md bg-body-light border-bottom sticky-top">
-    <div class="container-fluid">
-      <a class="navbar-brand" href="/"><i class="fa-regular fa-compass"></i></a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
-        <div class="navbar-nav">
-          <a class="nav-link" href="/listings">Explore</a>
-        </div>
-        <div class="navbar-nav ms-auto">
-          <form class="d-flex" role="search" method="get" action="/search">
-            <input class="form-control me-2 search-inp" type="search" name="dest" placeholder="Search destinations">
-            <button class="btn btn-sea btn-c" type="submit"><i class="fa-solid fa-magnifying-glass"></i>Search</button>
-          </form>
-        </div>
-        <div class="navbar-nav ms-auto">
-          <a class="nav-link" href="/listings/new">Airbnb your home</a>
-          <%if(!currUser){%>
-          <a class="nav-link"  href="/signup"><b>Sign up</b></a>
-          <a class="nav-link" href="/login"><b>Log in</b></a>
-          <%}else{%>
-          <a class="nav-link" href="/logout"><b>Log out</b></a>
-          <%}%>
-        </div>
+<header class="wl-navbar">
+  <div class="wl-container wl-navbar-inner">
+    <a class="wl-brand" href="/listings" aria-label="Wanderlust home">
+      <i class="fa-regular fa-compass"></i>
+      <span class="wl-brand-text">wanderlust</span>
+    </a>
+
+    <div class="wl-search-wrap">
+      <form class="wl-search-pill" role="search" method="get" action="/search">
+        <input
+          class="wl-search-input"
+          type="search"
+          name="dest"
+          placeholder="Search destinations"
+          aria-label="Search destinations"
+          value="<%= typeof searchQuery !== 'undefined' && searchQuery ? searchQuery : '' %>"
+        >
+        <button class="wl-search-btn" type="submit" aria-label="Search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+      </form>
+    </div>
+
+    <div class="wl-nav-actions">
+      <a class="wl-host-link" href="/listings/new">Wanderlust your home</a>
+      <div class="dropdown">
+        <button
+          class="wl-user-menu-btn dropdown-toggle"
+          type="button"
+          data-bs-toggle="dropdown"
+          aria-expanded="false"
+          aria-label="Account menu"
+        >
+          <i class="fa-solid fa-bars" style="font-size:0.9rem;"></i>
+          <% if (currUser) { %>
+            <span class="wl-user-avatar is-auth"><%= currUser.username.charAt(0) %></span>
+          <% } else { %>
+            <span class="wl-user-avatar"><i class="fa-solid fa-user" style="font-size:0.75rem;"></i></span>
+          <% } %>
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end wl-dropdown-menu">
+          <% if (!currUser) { %>
+            <li><a class="dropdown-item fw-semibold" href="/signup"><i class="fa-regular fa-user"></i> Sign up</a></li>
+            <li><a class="dropdown-item" href="/login"><i class="fa-solid fa-arrow-right-to-bracket"></i> Log in</a></li>
+          <% } else { %>
+            <li class="wl-dropdown-header">Signed in as @<%= currUser.username %></li>
+            <li><a class="dropdown-item" href="/bookings"><i class="fa-regular fa-calendar-check"></i> My trips</a></li>
+            <li><a class="dropdown-item fw-semibold" href="/listings/new"><i class="fa-solid fa-plus"></i> Host your home</a></li>
+            <li><hr class="dropdown-divider my-1"></li>
+            <li><a class="dropdown-item" href="/logout"><i class="fa-solid fa-arrow-right-from-bracket"></i> Log out</a></li>
+          <% } %>
+          <li><hr class="dropdown-divider my-1"></li>
+          <li><a class="dropdown-item" href="/listings"><i class="fa-regular fa-compass"></i> Explore stays</a></li>
+          <% if (!currUser) { %>
+            <li><a class="dropdown-item" href="/listings/new"><i class="fa-solid fa-house"></i> Wanderlust your home</a></li>
+          <% } %>
+          <li><a class="dropdown-item" href="/privacy"><i class="fa-solid fa-shield-halved"></i> Privacy Policy</a></li>
+          <li><a class="dropdown-item" href="/terms"><i class="fa-regular fa-file-lines"></i> Terms &amp; Conditions</a></li>
+        </ul>
       </div>
     </div>
-  </nav>
+  </div>
+</header>

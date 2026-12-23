@@ -1,43 +1,134 @@
-<% layout("layouts/boilerplate")%>
-<div class="row mt-3">
-    <div class="col-8 offset-2">
-    <h3>Edit Your Listing</h3>
-    <form method="post" action="/listings/<%=listing._id%>?_method=put" class="needs-validation" novalidate enctype="multipart/form-data">
+<% layout("layouts/boilerplate") %>
+
+<%
+  const categories = ["Trending", "Rooms", "Iconic cities", "Mountains", "Castles", "Amazing pools", "Camping", "Farms", "Lake", "Beach"];
+%>
+
+<section class="wl-container">
+  <div class="wl-form-shell">
+    <div class="wl-form-card">
+      <div class="wl-form-header">
+        <h2>Edit your listing</h2>
+        <p>Keep your stay details, photos, and pricing accurate for upcoming guests.</p>
+      </div>
+
+      <form method="post" action="/listings/<%= listing._id %>?_method=put" class="needs-validation" novalidate enctype="multipart/form-data">
         <div class="mb-3">
-            <label for="title" class="form-label">Title</label>
-        <input type="text" name="listing[title]" required value="<%=listing.title%>" id="title" class="form-control">
-        <div class="valid-feedback">Looks good!</div>
+          <label for="title" class="form-label fw-semibold">Listing title</label>
+          <input
+            type="text"
+            name="listing[title]"
+            required
+            value="<%= listing.title %>"
+            id="title"
+            class="form-control"
+          >
+          <div class="valid-feedback">Looks great!</div>
         </div>
+
         <div class="mb-3">
-            <label for="description" class="form-label">Description</label>
-            <textarea name="listing[description]" required id="description" class="form-control"><%=listing.description%></textarea>
-            <div class="valid-feedback">Looks good!</div>
+          <label for="description" class="form-label fw-semibold">Description</label>
+          <textarea
+            name="listing[description]"
+            required
+            id="description"
+            rows="4"
+            class="form-control"
+          ><%= listing.description %></textarea>
+          <div class="valid-feedback">Looks great!</div>
         </div>
-        <div class="mb-3 card col-6 offset-3 show-card listing-card">
-            <img src="<%=originalImageUrl%>" class="card-img-top card-img">
-        </div>
+
         <div class="mb-3">
-            <label for="image" class="form-label">Upload New Image</label>
-            <input type="file" name="listing[image]" id="image" class="form-control">
+          <label for="image" class="form-label fw-semibold">Replace cover photo (optional)</label>
+          <input
+            type="file"
+            name="listing[image]"
+            id="image"
+            accept="image/*"
+            class="form-control"
+            data-image-input
+            data-preview-target="#editListingPreview"
+          >
+          <img
+            id="editListingPreview"
+            src="<%= originalImageUrl %>"
+            class="wl-upload-preview"
+            alt="Current listing preview"
+          >
         </div>
-        <div class="row">
-            <div class="mb-3 col-md-4">
-                <label for="price" class="form-label">Price</label>
-                <input type="number" name="listing[price]" required id="price" class="form-control" value="<%=listing.price%>">
-                <div class="invalid-feedback">Please provide a valid price</div>
-            </div>
-            <div class="mb-3 col-md-8">
-                <label for="country" class="form-label">Country</label>
-                <input type="text" name="listing[country]" required id="country" class="form-control" value="<%=listing.country%>">
-                <div class="invalid-feedback">Please choose a country</div>
-            </div>
+
+        <div class="row g-3 mb-3">
+          <div class="col-12 col-sm-4">
+            <label for="price" class="form-label fw-semibold">Price per night (&#8377;)</label>
+            <input
+              type="number"
+              name="listing[price]"
+              min="0"
+              required
+              id="price"
+              class="form-control"
+              value="<%= listing.price %>"
+            >
+            <div class="invalid-feedback">Please enter a valid price.</div>
+          </div>
+          <div class="col-12 col-sm-3">
+            <label for="maxGuests" class="form-label fw-semibold">Guest capacity</label>
+            <input
+              type="number"
+              name="listing[maxGuests]"
+              id="maxGuests"
+              class="form-control"
+              min="1"
+              max="50"
+              value="<%= listing.maxGuests || 5 %>"
+              required
+            >
+          </div>
+          <div class="col-12 col-sm-5">
+            <label for="category" class="form-label fw-semibold">Category</label>
+            <select name="listing[category]" id="category" class="form-select" required>
+              <% for (const cat of categories) { %>
+                <option value="<%= cat %>" <%= listing.category === cat ? "selected" : "" %>><%= cat %></option>
+              <% } %>
+            </select>
+          </div>
         </div>
-        <div class="mb-3">
-            <label for="location" class="for-label">Location</label>
-            <input type="text" name="listing[location]" required id="location" class="form-control"value="<%=listing.location%>">
-            <div class="invalid-feedback">Please choose a location</div>
+
+        <div class="row g-3 mb-4">
+          <div class="col-12 col-sm-7">
+            <label for="location" class="form-label fw-semibold">City / Location</label>
+            <input
+              type="text"
+              name="listing[location]"
+              required
+              id="location"
+              class="form-control"
+              value="<%= listing.location %>"
+            >
+            <div class="invalid-feedback">Please enter a location.</div>
+          </div>
+          <div class="col-12 col-sm-5">
+            <label for="country" class="form-label fw-semibold">Country</label>
+            <input
+              type="text"
+              name="listing[country]"
+              required
+              id="country"
+              class="form-control"
+              value="<%= listing.country %>"
+            >
+            <div class="invalid-feedback">Please enter a country.</div>
+          </div>
         </div>
-        <button class="btn btn-dark btn-c mt-3 mb-3">Edit</button>
-    </form>
+
+        <div class="d-flex flex-wrap align-items-center gap-2">
+          <button type="submit" class="btn-wl-primary">
+            <i class="fa-solid fa-check"></i>
+            <span>Save changes</span>
+          </button>
+          <a href="/listings/<%= listing._id %>" class="btn-wl-outline">Cancel</a>
+        </div>
+      </form>
     </div>
-</div>
+  </div>
+</section>

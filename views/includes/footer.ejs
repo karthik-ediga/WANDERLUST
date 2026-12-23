@@ -1,14 +1,53 @@
-<footer>
-    <div class="f-info">
-        <div class="f-info-socials">
-            <i class="fa-brands fa-square-facebook"></i>
-            <i class="fa-brands fa-square-instagram"></i>
-            <i class="fa-brands fa-linkedin"></i>
-        </div>
-        <div class="f-info-brand">&copy;Wanderlust Private Limited</div>
-        <div class="f-info-links">
-            <a href="/privacy">Privacy</a>
-            <a href="/terms">Terms</a>
-        </div>
+<footer class="wl-footer">
+  <div class="wl-container">
+    <div class="wl-footer-grid">
+      <div class="wl-footer-col">
+        <h5>Support</h5>
+        <ul>
+          <li><a href="/listings">Explore all stays</a></li>
+          <li><a href="/privacy">Safety &amp; Privacy</a></li>
+          <li><a href="/terms">Cancellation &amp; Terms</a></li>
+          <li><a href="mailto:support@wanderlust.com">Contact Support</a></li>
+        </ul>
+      </div>
+      <div class="wl-footer-col">
+        <h5>Hosting</h5>
+        <ul>
+          <li><a href="/listings/new">Wanderlust your home</a></li>
+          <li><a href="/filter?category=Trending">Trending destinations</a></li>
+          <li><a href="/filter?category=Amazing%20pools">Luxury stays</a></li>
+          <li><a href="/filter?category=Mountains">Mountain retreats</a></li>
+        </ul>
+      </div>
+      <div class="wl-footer-col">
+        <h5>Wanderlust</h5>
+        <ul>
+          <li><a href="/">Welcome home</a></li>
+          <li><a href="/filter?category=Iconic%20cities">Iconic cities</a></li>
+          <li><a href="/filter?category=Beach">Beach escapes</a></li>
+          <li><a href="/signup">Create an account</a></li>
+        </ul>
+      </div>
     </div>
+
+    <div class="wl-footer-bottom">
+      <div class="wl-footer-legal">
+        <span>&copy; <%= new Date().getFullYear() %> Wanderlust Private Limited</span>
+        <span>&middot;</span>
+        <a href="/privacy">Privacy</a>
+        <span>&middot;</span>
+        <a href="/terms">Terms</a>
+      </div>
+      <div class="wl-footer-right">
+        <span class="wl-footer-locale">
+          <i class="fa-solid fa-globe"></i> English (IN) &nbsp;&middot;&nbsp; &#8377; INR
+        </span>
+        <div class="wl-footer-socials">
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-square-facebook"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-square-instagram"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
 </footer>

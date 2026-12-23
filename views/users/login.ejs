@@ -1,17 +1,63 @@
-<% layout("layouts/boilerplate")%>
-<h1 class="col-6 offset-4">Login on wanderlust</h1>
-<div class="row mt-3">
-    <div class="col-6 offset-3">
-        <form action="/login" method="post" class="needs-validation" novalidate>
-            <div class="mb-3">
-                <label for="username"class="form-label">Username</label>
-                <input type="text" name="username" required  id="title"class="form-control">
-            </div>
-            <div class="mb-3">
-                <label for="password"class="form-label">Password</label>
-                <input type="password" name="password" required  id="password"class="form-control">
-            </div>
-            <button class="btn btn-dark btn-c mt-3">Login</button>
-        </form>    
+<% layout("layouts/boilerplate") %>
+
+<section class="wl-container">
+  <div class="wl-auth-wrap">
+    <div class="wl-auth-card">
+      <a href="/listings" class="wl-auth-brand">
+        <i class="fa-regular fa-compass"></i>
+        <span>wanderlust</span>
+      </a>
+      <h1 style="font-size:1.45rem;font-weight:700;margin-bottom:0.25rem;">Welcome back</h1>
+      <p style="color:var(--wl-ink-muted);font-size:0.9rem;margin-bottom:1.5rem;">
+        Log in to manage your stays and leave reviews.
+      </p>
+
+      <form action="/login" method="post" class="needs-validation" novalidate>
+        <div class="mb-3">
+          <label for="username" class="form-label fw-semibold">Username</label>
+          <input
+            type="text"
+            name="username"
+            required
+            id="username"
+            autocomplete="username"
+            class="form-control py-2"
+            placeholder="Enter your username"
+          >
+          <div class="invalid-feedback">Please enter your username.</div>
+        </div>
+
+        <div class="mb-4">
+          <label for="password" class="form-label fw-semibold">Password</label>
+          <div class="wl-password-wrap">
+            <input
+              type="password"
+              name="password"
+              required
+              id="password"
+              autocomplete="current-password"
+              class="form-control py-2 pe-5"
+              placeholder="Enter your password"
+            >
+            <button
+              type="button"
+              class="wl-password-toggle"
+              data-toggle-password="#password"
+              aria-label="Show or hide password"
+            >
+              <i class="fa-regular fa-eye"></i>
+            </button>
+          </div>
+          <div class="invalid-feedback">Please enter your password.</div>
+        </div>
+
+        <button class="btn-wl-primary w-100" type="submit">Log in</button>
+      </form>
+
+      <p class="text-center mt-4 mb-0" style="font-size:0.9rem;color:var(--wl-ink-secondary);">
+        Don&rsquo;t have an account?
+        <a href="/signup" style="color:var(--wl-brand);font-weight:600;text-decoration:none;">Sign up</a>
+      </p>
     </div>
-</div>
+  </div>
+</section>

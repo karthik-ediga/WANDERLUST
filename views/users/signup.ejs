@@ -1,22 +1,78 @@
-<% layout("layouts/boilerplate")%>
-<h1 class="col-6 offset-4">SignUp on wanderlust</h1>
-<div class="row mt-3">
-    <div class="col-6 offset-3">
-        <form action="/signup" method="post" class="needs-validation" novalidate>
-            <div class="mb-3">
-                <label for="username"class="form-label">Username</label>
-                <input type="text" name="username" required  id="title"class="form-control">
-                <div class="valid-feedback">Looks good!</div>
-            </div>
-            <div class="mb-3">
-                <label for="email"class="form-label">Email</label>
-                <input type="email" name="email" required  id="email"class="form-control">
-            </div>
-            <div class="mb-3">
-                <label for="password"class="form-label">Password</label>
-                <input type="password" name="password" required  id="password"class="form-control">
-            </div>
-            <button class="btn btn-dark btn-c mt-3">SignUp</button>
-        </form>    
+<% layout("layouts/boilerplate") %>
+
+<section class="wl-container">
+  <div class="wl-auth-wrap">
+    <div class="wl-auth-card">
+      <a href="/listings" class="wl-auth-brand">
+        <i class="fa-regular fa-compass"></i>
+        <span>wanderlust</span>
+      </a>
+      <h1 style="font-size:1.45rem;font-weight:700;margin-bottom:0.25rem;">Create your account</h1>
+      <p style="color:var(--wl-ink-muted);font-size:0.9rem;margin-bottom:1.5rem;">
+        Join Wanderlust to discover stays, host your home, and share reviews.
+      </p>
+
+      <form action="/signup" method="post" class="needs-validation" novalidate>
+        <div class="mb-3">
+          <label for="username" class="form-label fw-semibold">Username</label>
+          <input
+            type="text"
+            name="username"
+            required
+            id="username"
+            autocomplete="username"
+            class="form-control py-2"
+            placeholder="Choose a username"
+          >
+          <div class="valid-feedback">Looks good!</div>
+          <div class="invalid-feedback">Please choose a username.</div>
+        </div>
+
+        <div class="mb-3">
+          <label for="email" class="form-label fw-semibold">Email</label>
+          <input
+            type="email"
+            name="email"
+            required
+            id="email"
+            autocomplete="email"
+            class="form-control py-2"
+            placeholder="you@example.com"
+          >
+          <div class="invalid-feedback">Please enter a valid email address.</div>
+        </div>
+
+        <div class="mb-4">
+          <label for="password" class="form-label fw-semibold">Password</label>
+          <div class="wl-password-wrap">
+            <input
+              type="password"
+              name="password"
+              required
+              id="password"
+              autocomplete="new-password"
+              class="form-control py-2 pe-5"
+              placeholder="Create a strong password"
+            >
+            <button
+              type="button"
+              class="wl-password-toggle"
+              data-toggle-password="#password"
+              aria-label="Show or hide password"
+            >
+              <i class="fa-regular fa-eye"></i>
+            </button>
+          </div>
+          <div class="invalid-feedback">Please create a password.</div>
+        </div>
+
+        <button class="btn-wl-primary w-100" type="submit">Sign up</button>
+      </form>
+
+      <p class="text-center mt-4 mb-0" style="font-size:0.9rem;color:var(--wl-ink-secondary);">
+        Already have an account?
+        <a href="/login" style="color:var(--wl-brand);font-weight:600;text-decoration:none;">Log in</a>
+      </p>
     </div>
-</div>
+  </div>
+</section>

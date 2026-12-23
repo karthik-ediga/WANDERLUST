@@ -1,18 +1,38 @@
-<% layout("layouts/boilerplate")%>
-<div class="row row-cols-lg-4 row-cols-md-2 row-cols-sm-1 mt-3">
-  <%for(listing of listings){%>
-    <a href="/listings/<%=listing._id%>" class="listing-link">
-      <div class="card col-3 listing-card" style="width: 17rem;">
-        <img src="<%=listing.image.url%>" class="card-img-top" alt="listing_image" style="height:17rem">
-        <div class="card-img-overlay">
-        </div>
-        <div class="card-body">
-          <p class="card-text">
-            <b><%=listing.title%></b><br>
-            &#8377;<%=listing.price.toLocaleString("en-IN")%> / night
-          </p>
-        </div> 
-      </div>
+<% layout("layouts/boilerplate") %>
+
+<%- include("../includes/categoryBar", { activeCategory: typeof activeCategory !== "undefined" ? activeCategory : "All" }) %>
+
+<section class="wl-container">
+  <div class="wl-results-header">
+    <div>
+      <% if (typeof searchQuery !== "undefined" && searchQuery) { %>
+        <h2 class="wl-results-title">Search results for &ldquo;<%= searchQuery %>&rdquo;</h2>
+        <p class="wl-results-sub"><%= listings.length %> stay<%= listings.length === 1 ? "" : "s" %> found</p>
+      <% } else if (typeof activeCategory !== "undefined" && activeCategory && activeCategory !== "All") { %>
+        <h2 class="wl-results-title"><%= activeCategory %></h2>
+        <p class="wl-results-sub"><%= listings.length %> stay<%= listings.length === 1 ? "" : "s" %> available</p>
+      <% } %>
+    </div>
+    <a href="/listings" class="btn-wl-outline">
+      <i class="fa-solid fa-xmark"></i>
+      <span>Clear filter</span>
     </a>
-<%}%>
-</div>
+  </div>
+
+  <% if (listings && listings.length > 0) { %>
+    <div class="wl-listing-grid" style="padding-top: 0.25rem;">
+      <% for (const listing of listings) { %>
+        <%- include("../includes/listingCard", { listing }) %>
+      <% } %>
+    </div>
+  <% } else { %>
+    <div class="wl-empty-state">
+      <div class="wl-empty-icon">
+        <i class="fa-solid fa-magnifying-glass"></i>
+      </div>
+      <h3>No matching stays found</h3>
+      <p>Try exploring a different category or searching for another destination.</p>
+      <a href="/listings" class="btn-wl-primary">Explore all listings</a>
+    </div>
+  <% } %>
+</section>

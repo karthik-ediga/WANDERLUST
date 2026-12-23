@@ -13,6 +13,15 @@ const listingSchema = new Schema({
     filename:String,
   },
   price: Number,
+  maxGuests: {
+    type: Number,
+    min: 1,
+    default: 5,
+  },
+  bookingRevision: {
+    type: Number,
+    default: 0,
+  },
   location: String,
   country: String,
   reviews:[

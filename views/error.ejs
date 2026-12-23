@@ -1,7 +1,15 @@
-<%layout("layouts/boilerplate")%>
+<% layout("layouts/boilerplate") %>
 
-<div class="row mt-3">
-    <div class="alert alert-danger col-6 offset-3" role="alert">
-        <p class="alert-heading"><%=message%></p>
+<section class="wl-container">
+  <div class="wl-error-wrap">
+    <div class="wl-error-icon">
+      <i class="fa-solid fa-triangle-exclamation"></i>
     </div>
-</div>
+    <h1 style="font-size:1.5rem;font-weight:700;margin-bottom:0.5rem;">Something went wrong</h1>
+    <p style="color:var(--wl-ink-secondary);margin-bottom:1.5rem;"><%= message %></p>
+    <a href="/listings" class="btn-wl-primary">
+      <i class="fa-regular fa-compass"></i>
+      <span>Back to Explore</span>
+    </a>
+  </div>
+</section>

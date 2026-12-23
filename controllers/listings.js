@@ -1,4 +1,5 @@
 const Listing=require("../models/listing");
+const Booking=require("../models/booking");
 
 //index
 module.exports.index=async(req,res)=>{
@@ -38,7 +39,7 @@ module.exports.editListing=async(req,res)=>{
     const listing=await Listing.findById(id);
     if(!listing){
         req.flash("error","Listing you requested for does not exist!");
-        res.redirect("/listings");
+        return res.redirect("/listings");
     }
     let originalImageUrl=listing.image.url;
     originalImageUrl=originalImageUrl.replace("/upload","/upload/w_250");
@@ -59,6 +60,15 @@ module.exports.updateListing=async(req,res)=>{
 };
 module.exports.deleteListing=async(req,res)=>{
     let {id}=req.params;
+    const activeBooking=await Booking.exists({
+        listing:id,
+        status:"confirmed",
+        checkOut:{$gt:new Date()},
+    });
+    if(activeBooking){
+        req.flash("error","This listing has a confirmed reservation and cannot be deleted yet.");
+        return res.redirect(`/listings/${id}`);
+    }
     let deleteListing=await Listing.findByIdAndDelete(id);
     console.log(deleteListing);
     req.flash("success","Listing Deleted");

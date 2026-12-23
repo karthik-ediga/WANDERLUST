@@ -1,6 +1,7 @@
 const Listing=require("./models/listing");
 const Review=require("./models/review");
 const {listingSchema}=require("./schema.js");
+const {bookingSchema}=require("./schema.js");
 const expressError=require("./utils/expressError.js");
 const {reviewSchema}=require("./schema.js");
 
@@ -51,6 +52,15 @@ module.exports.validateReview=(req,res,next)=>{
         next();
     }
 }; 
+
+module.exports.validateBooking=(req,res,next)=>{
+    const {error}=bookingSchema.validate(req.body);
+    if(error){
+        req.flash("error","Enter valid check-in, check-out, and guest details.");
+        return res.redirect(`/listings/${req.params.id}`);
+    }
+    next();
+};
 
 module.exports.isReviewAuthor=async(req,res,next) => {
     let {id,reviewId}=req.params;
